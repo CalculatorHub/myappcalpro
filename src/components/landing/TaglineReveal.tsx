@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 const TAGLINE_LINES = [
-  'Clear slab math for every Indian tax year.',
-  'Built so CA students verify answers fast without spreadsheet guesswork.',
+  'Every rupee decision, broken into steps you can check.',
+  'For Indian families, borrowers and CA students who want the math to hold up.',
 ];
 
 export function TaglineReveal() {
@@ -64,37 +64,39 @@ export function TaglineReveal() {
     <section
       ref={containerRef}
       aria-label="Core product promise"
-      className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8"
+      className="border-y border-[#6366F1]/15 bg-[#0B1020]/40"
     >
-      <div className="max-w-[680px]">
-        <h2 className="heading-2 leading-tight text-balance">
-          {TAGLINE_LINES.map((line, lIdx) => {
-            const offset = TAGLINE_LINES.slice(0, lIdx).reduce(
-              (acc, prev) => acc + prev.split(' ').length,
-              0
-            );
-            const words = line.split(' ');
-            return (
-              <span key={lIdx} className="block">
-                {words.map((word, wIdx) => {
-                  const globalIdx = offset + wIdx;
-                  const active = reducedMotion || globalIdx < revealedCount;
-                  return (
-                    <span
-                      key={`${lIdx}-${wIdx}`}
-                      className={`inline-block transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        active ? 'opacity-100 text-white' : 'opacity-30 text-white'
-                      }`}
-                    >
-                      {word}
-                      {wIdx < words.length - 1 ? '\u00A0' : ''}
-                    </span>
-                  );
-                })}
-              </span>
-            );
-          })}
-        </h2>
+      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="max-w-[680px]">
+          <h2 className="heading-2 leading-tight text-balance">
+            {TAGLINE_LINES.map((line, lIdx) => {
+              const offset = TAGLINE_LINES.slice(0, lIdx).reduce(
+                (acc, prev) => acc + prev.split(' ').length,
+                0
+              );
+              const words = line.split(' ');
+              return (
+                <span key={lIdx} className="block">
+                  {words.map((word, wIdx) => {
+                    const globalIdx = offset + wIdx;
+                    const active = reducedMotion || globalIdx < revealedCount;
+                    return (
+                      <span
+                        key={`${lIdx}-${wIdx}`}
+                        className={`inline-block transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          active ? 'text-[#F8FAFC] opacity-100' : 'text-[#F8FAFC] opacity-30'
+                        }`}
+                      >
+                        {word}
+                        {wIdx < words.length - 1 ? '\u00A0' : ''}
+                      </span>
+                    );
+                  })}
+                </span>
+              );
+            })}
+          </h2>
+        </div>
       </div>
     </section>
   );

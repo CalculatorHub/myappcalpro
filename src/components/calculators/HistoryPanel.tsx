@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowUpRight,
@@ -31,6 +31,30 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
   const [filterText, setFilterText] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedItem, setSelectedItem] = useState<CalculationHistoryItem | null>(null);
+  const [confirmingClear, setConfirmingClear] = useState(false);
+  const clearTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (clearTimerRef.current !== null) {
+        window.clearTimeout(clearTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleClearRequest = () => {
+    if (clearTimerRef.current !== null) {
+      window.clearTimeout(clearTimerRef.current);
+    }
+    if (!confirmingClear) {
+      setConfirmingClear(true);
+      clearTimerRef.current = window.setTimeout(() => setConfirmingClear(false), 4000);
+      return;
+    }
+    setConfirmingClear(false);
+    setSelectedItem(null);
+    onClearHistory();
+  };
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -113,14 +137,20 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedItem(null);
-                  onClearHistory();
-                }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-950/35 px-3.5 py-2 text-xs font-semibold text-rose-300 transition-colors hover:bg-rose-900/45 cursor-pointer"
+                onClick={handleClearRequest}
+                aria-label={
+                  confirmingClear
+                    ? 'Confirm clearing all calculation history'
+                    : 'Clear calculation history'
+                }
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                  confirmingClear
+                    ? 'border-rose-400/70 bg-rose-600/30 text-rose-100 hover:bg-rose-600/40'
+                    : 'border-rose-500/35 bg-rose-950/35 text-rose-300 hover:bg-rose-900/45'
+                }`}
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Clear History</span>
+                <span>{confirmingClear ? 'Confirm clear' : 'Clear History'}</span>
               </button>
             </div>
           )}

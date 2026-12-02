@@ -103,9 +103,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<CalculatorCategory>('all');
+  const [shortcutLabel, setShortcutLabel] = useState('Ctrl K');
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
+    if (/Mac|iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      setShortcutLabel('⌘K');
+    }
     const handleShortcut = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -177,7 +181,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-5 lg:col-span-7"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
+            <p className="eyebrow">
               Indian Finance &amp; CA Study Suite
             </p>
 
@@ -206,11 +210,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onExploreSuite}
                 className="inline-flex items-center gap-2 rounded-2xl border border-[#6366F1]/40 bg-[#0B1020]/90 px-5 py-3.5 text-sm font-semibold text-[#F8FAFC] hover:border-[#06B6D4] hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Financial Suite (10 Modules)</span>
+                <span>Open the financial suite</span>
               </button>
 
               <span className="text-xs text-[#94A3B8]">
-                Free to use · SQLite persistent wealth vault · Instant calculations
+                Free to use · No signup for calculators · Works offline
               </span>
             </div>
           </motion.div>
@@ -273,7 +277,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </button>
               ) : (
                 <kbd className="hidden sm:inline-block rounded-lg border border-[#6366F1]/35 bg-[#080D1B] px-1.5 py-0.5 font-mono text-[10px] text-[#38BDF8]">
-                  ⌘K
+                  {shortcutLabel}
                 </kbd>
               )}
             </div>
@@ -289,8 +293,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <button
                     key={cat.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`rounded-xl px-3.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer ${
+                    className={`min-h-11 sm:min-h-0 rounded-xl px-3.5 py-2 text-xs transition-all whitespace-nowrap cursor-pointer ${
                       active
                         ? 'aurora-btn-primary font-semibold'
                         : 'border border-[#6366F1]/25 bg-[#0B1020]/90 font-medium text-[#94A3B8] hover:border-[#06B6D4]/55 hover:text-[#38BDF8]'
@@ -302,6 +307,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               })}
             </div>
           </div>
+
+          <p className="sr-only" role="status" aria-live="polite">
+            {filteredCards.length + filteredSuiteModules.length} matching tools
+          </p>
 
           {/* Favorites & Recently Used Quick Strip */}
           {(favoriteCards.length > 0 || recentCards.length > 0) && (

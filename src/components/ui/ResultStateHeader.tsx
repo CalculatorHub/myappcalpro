@@ -50,7 +50,7 @@ export const ResultActionsBar: React.FC<ResultActionsBarProps> = ({
   };
 
   const btnClass =
-    'inline-flex items-center gap-1.5 rounded-xl border border-[#6366F1]/28 bg-[#0B1020]/90 px-3 py-1.5 text-xs font-medium text-[#E2E8F0] transition-colors hover:border-[#06B6D4]/70 hover:text-[#38BDF8] disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#06B6D4]';
+    'inline-flex items-center gap-1.5 rounded-xl border border-[#6366F1]/28 bg-[#0B1020]/90 px-3 py-2 text-xs font-medium text-[#E2E8F0] transition-colors hover:border-[#06B6D4]/70 hover:text-[#38BDF8] disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer min-h-10 focus-visible:outline-2 focus-visible:outline-[#06B6D4]';
 
   return (
     <div className="flex flex-wrap items-center gap-2 no-print">

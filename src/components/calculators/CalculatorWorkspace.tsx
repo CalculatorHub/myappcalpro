@@ -92,7 +92,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
       {activeNavSection === 'interest' && (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <div
-            role="tablist"
+            role="group"
             aria-label="Interest calculation type"
             className="inline-flex rounded-full border border-[#6366F1]/30 bg-[#0B1020]/85 backdrop-blur-md p-1"
           >
@@ -106,11 +106,10 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
               return (
                 <button
                   key={tab.id}
-                  role="tab"
-                  aria-selected={selected}
+                  aria-pressed={selected}
                   type="button"
                   onClick={() => onSelectCalc(tab.id)}
-                  className={`relative rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+                  className={`relative min-h-11 sm:min-h-0 rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                     selected
                       ? 'text-[#F8FAFC] font-semibold'
                       : 'text-[#94A3B8] hover:text-[#38BDF8]'

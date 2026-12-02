@@ -167,9 +167,17 @@ interface SuiteWorkspaceProps {
 }
 
 const ModuleLoadingFallback: React.FC = () => (
-  <div className="aurora-card p-8 flex items-center justify-center gap-3 text-sm text-[#94A3B8]">
-    <span className="h-4 w-4 rounded-full border-2 border-[#06B6D4] border-t-transparent animate-spin" />
-    <span>Loading financial module...</span>
+  <div className="aurora-card space-y-4 p-6" aria-busy="true">
+    <span role="status" className="sr-only">
+      Loading financial module
+    </span>
+    <div className="h-4 w-40 animate-pulse rounded-lg bg-white/10" aria-hidden="true" />
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
+      {[0, 1, 2, 3].map((idx) => (
+        <div key={idx} className="aurora-subcard h-24 animate-pulse p-4" />
+      ))}
+    </div>
+    <div className="aurora-subcard h-48 animate-pulse" aria-hidden="true" />
   </div>
 );
 
@@ -216,7 +224,7 @@ export const SuiteWorkspace: React.FC<SuiteWorkspaceProps> = ({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
         {/* Section Heading */}
         <div className="space-y-1.5">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
+          <p className="eyebrow">
             Personal Wealth · Planning · Learning Suite
           </p>
           <h2 id="suite-heading" className="heading-2 text-[#F8FAFC]">
@@ -227,7 +235,7 @@ export const SuiteWorkspace: React.FC<SuiteWorkspaceProps> = ({
 
         {/* 10-Module Interactive Switcher (balanced 2x5 on tablet/desktop, 5x2 on mobile) */}
         <div
-          role="tablist"
+          role="group"
           aria-label="Financial planning and education modules"
           className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 no-print"
         >
@@ -238,10 +246,9 @@ export const SuiteWorkspace: React.FC<SuiteWorkspaceProps> = ({
               <button
                 key={mod.id}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
+                aria-pressed={isActive}
                 onClick={() => onSelectModule(mod.id)}
-                className={`group flex items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-left transition-all cursor-pointer min-w-0 ${
+                className={`group flex items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-left transition-all cursor-pointer min-w-0 min-h-11 ${
                   isActive
                     ? 'border-[#06B6D4]/70 bg-gradient-to-br from-[#2563EB]/25 via-[#6366F1]/25 to-[#A855F7]/20 shadow-[0_8px_24px_-10px_rgba(6,182,212,0.55)]'
                     : 'border-[#6366F1]/20 bg-[#0B1020]/75 hover:border-[#06B6D4]/45 hover:bg-[#0F172A]/85'

@@ -14,6 +14,7 @@ import { HistoryPanel } from './components/calculators/HistoryPanel';
 import { AccountVaultModal } from './components/auth/AccountVaultModal';
 import { Footer, type AppRoute } from './components/landing/Footer';
 import { FaqSection } from './components/landing/FaqSection';
+import { TaglineReveal } from './components/landing/TaglineReveal';
 import { LegalView } from './components/landing/LegalView';
 import type { CalculatorId } from './data/calculatorCatalog';
 import {
@@ -49,10 +50,8 @@ function sectionForCalculator(id: CalculatorId): MainNavSection {
 }
 
 function sectionForSuiteModule(id: SuiteModuleId): MainNavSection {
-  if (id === 'insights') return 'insights';
-  if (id === 'reports') return 'reports';
   if (id === 'glossary' || id === 'education') return 'learn';
-  return 'planners';
+  return 'insights';
 }
 
 export default function App() {
@@ -194,7 +193,7 @@ export default function App() {
   return (
     <AuthProvider>
       <MotionConfig reducedMotion="user">
-        <div className="relative min-h-screen bg-[#080D1B] text-[#F8FAFC] flex flex-col pb-16 lg:pb-0">
+        <div className="relative min-h-dvh bg-[#080D1B] text-[#F8FAFC] flex flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
           <InteractiveBackground />
           <LuxuryLoader />
 
@@ -234,6 +233,7 @@ export default function App() {
                   onToggleFavorite={handleToggleFavorite}
                   onSaveHistory={handleSaveHistory}
                 />
+                <TaglineReveal />
                 <SuiteWorkspace
                   activeModule={activeSuiteModule}
                   onSelectModule={handleSelectSuiteModule}

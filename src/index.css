@@ -74,6 +74,22 @@
     overflow-x: clip;
     min-width: 0;
   }
+
+  /* One consistent visible focus ring for every interactive control. */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--aurora-cyan);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.35);
+    color: #f8fafc;
+  }
 }
 
 /* Aurora Hero Light Beams (Translucent over Shared Interactive Background) */
@@ -356,18 +372,22 @@
 
 /* Typography Hierarchy */
 .heading-1 {
-  @apply text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight leading-[1.08];
+  @apply text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-none;
   text-wrap: balance;
 }
 
 .heading-2 {
-  @apply text-2xl sm:text-4xl font-bold tracking-tight leading-[1.14];
+  @apply text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1];
   text-wrap: balance;
 }
 
 .heading-3 {
-  @apply text-xl sm:text-2xl font-semibold tracking-tight leading-[1.2];
+  @apply text-2xl sm:text-3xl font-semibold tracking-tight leading-tight;
   text-wrap: balance;
+}
+
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8];
 }
 
 .tabular-nums {

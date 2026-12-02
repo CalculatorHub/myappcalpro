@@ -40,7 +40,7 @@ export function FaqSection() {
     >
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <div className="mb-8 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
+          <p className="eyebrow">
             Common questions
           </p>
           <h2 id="faq-heading" className="heading-2 mt-2 text-[#F8FAFC]">

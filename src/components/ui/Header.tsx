@@ -26,9 +26,7 @@ export const MAIN_NAV_ITEMS: { id: MainNavSection; label: string; shortLabel: st
   { id: 'interest', label: 'Interest Calculator', shortLabel: 'Interest' },
   { id: 'loan-emi', label: 'Home Loan EMI', shortLabel: 'Loan EMI' },
   { id: 'income-tax', label: 'Income Tax', shortLabel: 'Tax' },
-  { id: 'insights', label: 'Insights', shortLabel: 'Insights' },
-  { id: 'planners', label: 'Wealth Planners', shortLabel: 'Planners' },
-  { id: 'reports', label: 'Reports', shortLabel: 'Reports' },
+  { id: 'insights', label: 'Financial Suite', shortLabel: 'Suite' },
   { id: 'learn', label: 'Learn & Glossary', shortLabel: 'Learn' },
 ];
 
@@ -44,14 +42,34 @@ export const Header: React.FC<HeaderProps> = ({
   const { user, adminStatus, openAuthModal } = useAuth();
 
   useEffect(() => {
+    const focusableSelector =
+      'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        return;
+      }
+      if (!mobileMenuOpen || e.key !== 'Tab') return;
+
+      const focusable = drawerRef.current?.querySelectorAll<HTMLElement>(focusableSelector);
+      if (!focusable || focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -157,6 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full border border-[#6366F1]/35 bg-[#0F172A]/60 text-[#38BDF8] transition-colors hover:border-[#06B6D4] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#06B6D4]"
             >
@@ -173,6 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Frosted-Glass Aurora Mobile Drawer */}
       <div
         ref={drawerRef}
+        id="mobile-navigation"
         aria-hidden={!mobileMenuOpen}
         inert={!mobileMenuOpen}
         role="dialog"

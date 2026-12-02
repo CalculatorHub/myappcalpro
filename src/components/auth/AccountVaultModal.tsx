@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Database,
   KeyRound,
@@ -49,6 +49,8 @@ export const AccountVaultModal: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [adminStats, setAdminStats] = useState<AdminStatsPayload | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (authModalOpen) {
@@ -60,9 +62,51 @@ export const AccountVaultModal: React.FC = () => {
 
   useEffect(() => {
     if (!authModalOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeAuthModal();
+
+    restoreFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      const firstInput = modalRef.current?.querySelector<HTMLElement>('input');
+      firstInput?.focus();
+    }, 30);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = previousOverflow;
+      restoreFocusRef.current?.focus();
     };
+  }, [authModalOpen]);
+
+  useEffect(() => {
+    if (!authModalOpen) return;
+    const focusableSelector =
+      'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeAuthModal();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      const focusable = modalRef.current?.querySelectorAll<HTMLElement>(focusableSelector);
+      if (!focusable || focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [authModalOpen, closeAuthModal]);
@@ -123,9 +167,13 @@ export const AccountVaultModal: React.FC = () => {
 
   return (
     <div
+      ref={modalRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="vault-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) closeAuthModal();
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#080D1B]/85 backdrop-blur-md p-4 no-print"
     >
       <div className="aurora-card-accent w-full max-w-lg p-6 space-y-5 max-h-[90vh] overflow-y-auto">

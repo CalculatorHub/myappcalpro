@@ -37,6 +37,13 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#94A3B8]">
+          <button
+            type="button"
+            onClick={() => onNavigateSection('overview')}
+            className="aurora-underline hover:text-[#38BDF8] transition-colors cursor-pointer"
+          >
+            Back to top
+          </button>
           <PWAInstallButton />
           <button
             type="button"

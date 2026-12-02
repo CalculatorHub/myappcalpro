@@ -20,8 +20,8 @@ export const LegalView: React.FC<LegalViewProps> = ({ mode, onBackHome }) => {
 
       {mode === 'not-found' ? (
         <div className="aurora-card mt-8 p-8 space-y-4">
-          <p className="font-mono text-xs font-semibold text-[#38BDF8]">404</p>
-          <h1 className="text-2xl font-bold text-[#F8FAFC]">Page Not Found</h1>
+          <p className="eyebrow">404</p>
+          <h1 className="heading-2 font-semibold text-[#F8FAFC]">Page Not Found</h1>
           <p className="text-sm leading-relaxed text-[#94A3B8]">
             The requested view does not exist. Return to the main calculator suite to continue your
             computations.
@@ -29,21 +29,27 @@ export const LegalView: React.FC<LegalViewProps> = ({ mode, onBackHome }) => {
         </div>
       ) : mode === 'privacy' ? (
         <div className="aurora-card mt-8 p-8 space-y-5">
-          <h1 className="text-2xl font-bold text-[#F8FAFC]">Privacy Policy</h1>
+          <h1 className="heading-2 font-semibold text-[#F8FAFC]">Privacy Policy</h1>
           <p className="text-sm leading-relaxed text-[#94A3B8]">
-            CalHub FinCalc Pro processes all calculator inputs, interest rates, loan schedules,
-            and educational tax estimates directly inside your browser. No salary figures, loan
-            principals, or tax numbers are transmitted to external servers.
+            CalHub FinCalc Pro runs every calculator in your browser. The salary figures, loan
+            principals and tax inputs you type are not sent to a server unless you explicitly save
+            them to your account.
           </p>
           <p className="text-sm leading-relaxed text-[#94A3B8]">
-            Favorite pinned calculators, recently opened tools, and saved calculation summaries are
-            stored exclusively in your browser&apos;s localStorage and can be cleared anytime from the
-            Saved Computations panel.
+            Without an account, pinned calculators, recently opened tools and saved calculation
+            summaries are stored only in your browser&apos;s localStorage. You can clear them at any
+            time from the Saved Computations panel.
+          </p>
+          <p className="text-sm leading-relaxed text-[#94A3B8]">
+            If you create an account, your name, email, password hash and the financial records you
+            save are stored in the app&apos;s SQLite database so they are available on your next visit.
+            Passwords are stored as salted scrypt hashes, session tokens stay in memory and expire,
+            and the app does not load third party analytics or advertising trackers.
           </p>
         </div>
       ) : (
         <div className="aurora-card mt-8 p-8 space-y-5">
-          <h1 className="text-2xl font-bold text-[#F8FAFC]">Terms of Use</h1>
+          <h1 className="heading-2 font-semibold text-[#F8FAFC]">Terms of Use</h1>
           <p className="text-sm leading-relaxed text-[#94A3B8]">
             CalHub FinCalc Pro is provided strictly as an educational resource for Indian finance
             learners and CA students. Tax outputs reflect configurable slab estimates and are not
