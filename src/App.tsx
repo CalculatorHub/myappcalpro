@@ -13,6 +13,7 @@ import type { SuiteModuleId } from './components/suite/InsightsDashboardModule';
 import { HistoryPanel } from './components/calculators/HistoryPanel';
 import { AccountVaultModal } from './components/auth/AccountVaultModal';
 import { Footer, type AppRoute } from './components/landing/Footer';
+import { FaqSection } from './components/landing/FaqSection';
 import { LegalView } from './components/landing/LegalView';
 import type { CalculatorId } from './data/calculatorCatalog';
 import {
@@ -237,6 +238,7 @@ export default function App() {
                   activeModule={activeSuiteModule}
                   onSelectModule={handleSelectSuiteModule}
                 />
+                <FaqSection />
                 <HistoryPanel
                   history={history}
                   onOpenCalculator={handleOpenCalculator}

@@ -1,4 +1,4 @@
-import { mkdirSync } from 'node:fs';
+import { chmodSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import {
@@ -14,7 +14,7 @@ function resolveSafeDbPath(): string {
   const rawEnvPath = process.env.SQLITE_DB_PATH?.trim();
 
   if (!rawEnvPath) {
-    mkdirSync(defaultDir, { recursive: true });
+    mkdirSync(defaultDir, { recursive: true, mode: 0o700 });
     return path.join(defaultDir, 'calhub.db');
   }
 
@@ -22,8 +22,18 @@ function resolveSafeDbPath(): string {
   if (!resolved.startsWith(workspaceRoot + path.sep)) {
     throw new Error('SQLITE_DB_PATH must reside inside the workspace directory.');
   }
-  mkdirSync(path.dirname(resolved), { recursive: true });
+  mkdirSync(path.dirname(resolved), { recursive: true, mode: 0o700 });
   return resolved;
+}
+
+function restrictDatabasePermissions(dbPath: string): void {
+  for (const file of [dbPath, `${dbPath}-wal`, `${dbPath}-shm`]) {
+    try {
+      chmodSync(file, 0o600);
+    } catch {
+      // Files may not exist yet, or the platform may not support POSIX modes.
+    }
+  }
 }
 
 export function getDb(): DatabaseSync {
@@ -31,8 +41,10 @@ export function getDb(): DatabaseSync {
 
   const dbPath = resolveSafeDbPath();
   const db = new DatabaseSync(dbPath);
+  restrictDatabasePermissions(dbPath);
   db.exec('PRAGMA journal_mode = WAL;');
   db.exec('PRAGMA foreign_keys = ON;');
+  restrictDatabasePermissions(dbPath);
 
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (

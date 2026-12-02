@@ -143,7 +143,7 @@ export const GlossaryModule: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search 87A, XIRR, SIP, CIBIL, Amortization..."
               aria-label="Search glossary terms"
-              className="w-full bg-transparent text-xs text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none"
+              className="w-full bg-transparent text-xs text-[#F8FAFC] placeholder:text-[#7B8AA0] focus:outline-none"
             />
           </div>
 

@@ -38,7 +38,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">
@@ -64,18 +64,50 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do I need an account or signup to use CalHub FinCalc Pro?",
+            "name": "Is CalHub FinCalc Pro free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All interactive calculators, local calculation history, and CSV/PDF exports are free to use without signup."
+              "text": "Yes. Every calculator, the step by step breakdown and the CSV or PDF exports are free. You can use the calculators without creating an account."
             }
           },
           {
             "@type": "Question",
-            "name": "Are the Indian income tax calculations official tax filings?",
+            "name": "Are the tax estimates official tax filings?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All tax outputs are structured educational estimates for CA exam practice and personal planning across FY 2024 to 2027."
+              "text": "No. The income tax results are educational estimates for FY 2024-25, 2025-26 and 2026-27. Use them for planning and CA exam practice, then confirm the final figures with the Income Tax Department rules before filing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the site work offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. CalHub is an installable web app. After the first visit the calculators load from the local cache, so you can keep computing without a network connection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my saved data stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Favorites, theme and calculation history stay in your browser storage. If you sign in to the wealth vault, the records you save are stored in the app database on the server so they follow you across devices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export my results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Amortization schedules, interest tables and reports can be downloaded as CSV or printed to PDF from the calculator workspace."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which tax years are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The estimator covers FY 2024-25, FY 2025-26 and FY 2026-27 under both the new and old regimes, including the Section 87A rebate and marginal relief."
             }
           }
         ]
@@ -85,9 +117,8 @@
     <!-- Content Security Policy -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; frame-src 'none'; connect-src 'self';"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; worker-src 'self' blob:; frame-src 'none'; manifest-src 'self';"
     />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
   </head>
   <body class="bg-[#080D1B] text-[#F8FAFC] antialiased selection:bg-[#6366F1]/30 selection:text-[#38BDF8]">

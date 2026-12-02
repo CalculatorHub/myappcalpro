@@ -293,7 +293,7 @@ export const InvestmentPlannerModule: React.FC = () => {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g., Long-term core equity bucket"
-              className="aurora-input w-full px-3.5 py-2 text-xs text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none"
+              className="aurora-input w-full px-3.5 py-2 text-xs text-[#F8FAFC] placeholder:text-[#7B8AA0] focus:outline-none"
             />
           </div>
 

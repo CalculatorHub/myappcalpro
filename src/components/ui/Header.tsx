@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Lock, Menu, ShieldCheck, User, X } from 'lucide-react';
 import { GoldCrestMark } from './GoldCrestMark';
@@ -39,6 +39,8 @@ export const Header: React.FC<HeaderProps> = ({
   onGoHome,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const { user, adminStatus, openAuthModal } = useAuth();
 
   useEffect(() => {
@@ -50,6 +52,18 @@ export const Header: React.FC<HeaderProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    drawerRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      toggleRef.current?.focus();
+    };
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (section: MainNavSection) => {
     setMobileMenuOpen(false);
@@ -139,6 +153,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <button
+              ref={toggleRef}
               type="button"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
@@ -157,7 +172,15 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Frosted-Glass Aurora Mobile Drawer */}
       <div
+        ref={drawerRef}
         aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
+        role="dialog"
+        aria-modal={mobileMenuOpen ? 'true' : undefined}
+        aria-label="Site navigation"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setMobileMenuOpen(false);
+        }}
         className={`fixed inset-0 z-30 lg:hidden bg-[#080D1B]/95 backdrop-blur-2xl transition-opacity duration-200 overflow-y-auto ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}

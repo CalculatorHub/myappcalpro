@@ -59,6 +59,13 @@ export const Footer: React.FC<FooterProps> = ({
           >
             History
           </button>
+          <button
+            type="button"
+            onClick={() => onNavigateSection('faq')}
+            className="aurora-underline hover:text-[#38BDF8] transition-colors cursor-pointer"
+          >
+            FAQ
+          </button>
           <a
             href="/privacy"
             onClick={(e) => {

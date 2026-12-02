@@ -218,7 +218,7 @@ export const ExpenseBudgetModule: React.FC = () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Monthly Rent or Salary Credit"
-                className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none"
+                className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#7B8AA0] focus:outline-none"
               />
             </div>
 

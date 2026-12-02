@@ -279,7 +279,7 @@ export const AccountVaultModal: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g., Aarav Sharma"
-                  className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none"
+                  className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#7B8AA0] focus:outline-none"
                 />
               </div>
             )}
@@ -295,7 +295,7 @@ export const AccountVaultModal: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none"
+                className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#7B8AA0] focus:outline-none"
               />
             </div>
 
@@ -312,7 +312,7 @@ export const AccountVaultModal: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none"
+                className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#7B8AA0] focus:outline-none"
               />
             </div>
 
@@ -412,7 +412,7 @@ export const AccountVaultModal: React.FC = () => {
                     value={adminPasscode}
                     onChange={(e) => setAdminPasscode(e.target.value)}
                     placeholder="Minimum 8 characters"
-                    className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none"
+                    className="aurora-input w-full px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#7B8AA0] focus:outline-none"
                   />
                 </div>
 

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import express, { type Request, type Response } from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import { getDb } from './src/server/db.ts';
 import {
   createUserSession,
@@ -22,9 +22,29 @@ import {
   parsePositiveId,
   slugify,
 } from './src/server/validators.ts';
+import { applySecurityHeaders, createRateLimiter } from './src/server/security.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
+
+const loginLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: 'Too many sign in attempts. Please wait 15 minutes and try again.',
+});
+const registerLimiter = createRateLimiter({
+  windowMs: 60 * 60 * 1000,
+  max: 10,
+  message: 'Too many accounts created from this network. Please try again later.',
+});
+const adminLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Too many admin passcode attempts. Please wait 15 minutes and try again.',
+});
+
+// Used to keep login timing similar whether or not the email exists.
+const DUMMY_PASSWORD_HASH = hashPassword('calhub-timing-equalizer');
 
 const INVESTMENT_CATEGORIES = new Set(['SIP', 'Lump Sum', 'PPF', 'FD', 'ELSS', 'Gold/SGB', 'Equity']);
 const LOAN_TYPES = new Set(['Home', 'Car', 'Education', 'Personal', 'Business']);
@@ -266,11 +286,12 @@ async function createApp() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '512kb' }));
 
-  app.use((_req, res, next) => {
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-    next();
-  });
+  const trustProxy = process.env.TRUST_PROXY?.trim();
+  if (trustProxy) {
+    app.set('trust proxy', trustProxy === 'true' ? 1 : Number(trustProxy) || trustProxy);
+  }
+
+  app.use(applySecurityHeaders(IS_PROD));
 
   // Health Check
   app.get('/api/health', (_req, res) => {
@@ -278,7 +299,7 @@ async function createApp() {
   });
 
   // ── Authentication Routes ──────────────────────────────────────────────
-  app.post('/api/auth/register', (req: Request, res: Response) => {
+  app.post('/api/auth/register', registerLimiter, (req: Request, res: Response) => {
     const name = cleanString(req.body?.name, 80);
     const email = cleanString(req.body?.email, 120).toLowerCase();
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
@@ -325,7 +346,7 @@ async function createApp() {
     });
   });
 
-  app.post('/api/auth/login', (req: Request, res: Response) => {
+  app.post('/api/auth/login', loginLimiter, (req: Request, res: Response) => {
     const email = cleanString(req.body?.email, 120).toLowerCase();
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
 
@@ -340,7 +361,9 @@ async function createApp() {
       | { id: number; name: string; email: string; password_hash: string; role: string }
       | undefined;
 
-    if (!row || !verifyPassword(password, row.password_hash)) {
+    const passwordMatches = verifyPassword(password, row?.password_hash ?? DUMMY_PASSWORD_HASH);
+
+    if (!row || !passwordMatches) {
       res.status(401).json({ error: 'Invalid email or password.' });
       return;
     }
@@ -388,7 +411,7 @@ async function createApp() {
     });
   });
 
-  app.post('/api/admin/claim', requireAuth, (req: Request, res: Response) => {
+  app.post('/api/admin/claim', adminLimiter, requireAuth, (req: Request, res: Response) => {
     const authReq = req as AuthenticatedRequest;
     const status = getAdminConfigStatus();
     if (status.isConfigured) {
@@ -422,7 +445,7 @@ async function createApp() {
     res.status(201).json({ ok: true, isAdminSession: true });
   });
 
-  app.post('/api/admin/unlock', requireAuth, (req: Request, res: Response) => {
+  app.post('/api/admin/unlock', adminLimiter, requireAuth, (req: Request, res: Response) => {
     const authReq = req as AuthenticatedRequest;
     const status = getAdminConfigStatus();
     if (!status.isConfigured) {
@@ -1509,6 +1532,30 @@ async function createApp() {
       }
     });
   }
+
+  // JSON error handler: never leak stack traces to API clients.
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (res.headersSent) {
+      next(err);
+      return;
+    }
+
+    const error = err as { status?: number; type?: string };
+    let status = typeof error.status === 'number' && error.status >= 400 ? error.status : 500;
+    let message = 'Internal server error.';
+
+    if (error.type === 'entity.parse.failed') {
+      status = 400;
+      message = 'Invalid JSON body.';
+    } else if (error.type === 'entity.too.large') {
+      status = 413;
+      message = 'Request body is too large.';
+    } else if (status >= 500) {
+      console.error('Unhandled server error:', err);
+    }
+
+    res.status(status).json({ error: message });
+  });
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`CalHub FinCalc Pro server running on http://0.0.0.0:${PORT} (${IS_PROD ? 'prod' : 'dev'})`);
